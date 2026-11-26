@@ -1,0 +1,6 @@
+services:
+  pipeline:
+    build: .
+    volumes:
+      - ./data:/app/data   # CSV faylları
+      - ./db:/app/db       # SQLite faylı host-da qalır (bookstore.db)
