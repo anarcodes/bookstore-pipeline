@@ -2,9 +2,7 @@
 
 Kiçik onlayn kitab mağazasının CSV fayllarını təmizləyib **SQLite** verilənlər bazasına yükləyən, təkrar-təkrar işə salına bilən pipeline. Yalnız Python standart kitabxanasından istifadə olunur (xarici paket yoxdur).
 
-> **Niyə SQLite?** Tapşırıq PostgreSQL, DuckDB və SQLite-dan birini seçməyə icazə verir. Bu həcmdə (~2400 sətir) ayrıca server lazım deyil, repo asanlıqla işə düşür və başqası README-yə baxaraq dərhal yoxlaya bilir. Sxem və sorğular standart SQL-dir (window function, `ON CONFLICT` upsert), PostgreSQL-ə keçid kiçik dəyişiklik tələb edir.
-
-## Necə işə salmaq
+## İşə salma addımları
 
 ### Docker ilə (tövsiyə olunur)
 
@@ -59,7 +57,7 @@ tests/               unittest testləri (qaydalar, idempotentlik, inkremental)
 | Problem | Say | Qərar və səbəb |
 |---|---|---|
 | Kateqoriya yazılışı: `Biznes/biznes ` (sonda boşluq), `Tarix/TARIX`, `Uşaq kitabları/usaq kitablari`, `BƏDİİ/bədii ədəbiyyat`, `texnologiya/Texnologiya/IT` | 27 sətir | Eyni normallaşdırma + lüğət. Nəticə 6 kateqoriya: Biznes, Tarix, Uşaq kitabları, Texnologiya, IT, Bədii ədəbiyyat. `BƏDİİ` və `bədii ədəbiyyat` eyni kateqoriya sayılır. `IT` ayrıca kateqoriya kimi saxlanılır (aşağıdakı sətrə bax). |
-| `IT` kateqoriyası | 5 kitab | **Fərziyyə:** `IT` ayrıca kateqoriya ola bilər. Əgər birgə saxlamaq istəsək `CATEGORY_MAP`-də bir sətri dəyişmək kifayətdir. |
+| `IT` kateqoriyası | 5 kitab | **Qərar:** `IT` ayrıca kateqoriya kimi götürülüb. Əgər birgə saxlamaq istəsək `CATEGORY_MAP`-də bir sətri dəyişmək kifayətdir. |
 | Qiymət formatları: `22 AZN`, `25,00` (vergül), `12.5 AZN` | 30 sətir | `AZN` silinir, vergül nöqtəyə çevrilir, `float` olur. |
 | Qiyməti boş olan 2 kitab (`P001`, `P045`) | 2 sətir | Bu kitabların bütün sifarişlərində qiymət sabitdir (12.50 və 18.00), ona görə kataloq qiyməti sifarişlərdən bərpa edilir. Qiymət sifarişlərdə fərqli olsaydı, boş qalardı və yoxlama xəbərdarlıq verərdi. |
 
@@ -80,7 +78,7 @@ Yoxlanılıb və problem tapılmayıb: bütün qeyri-boş `customer_id`-lər mü
 
 **Gəlirə yalnız `completed` sifarişlər daxildir.** `cancelled` sifariş heç vaxt pul gətirməyib, `refunded` isə pul geri qaytarılıb. Hər ikisini gəlirə daxil etmək gəliri şişirdərdi. Müqayisə üçün Q1-də bütün statuslar üzrə sifariş sayı (`orders_all`) də göstərilir. Gəlir = `quantity × unit_price` (satış anındakı qiymət, kataloq qiyməti yox).
 
-## Model (ulduz sxemi)
+## Model (Star schema)
 
 ```
 dim_customer ─┐
@@ -171,4 +169,4 @@ Cavab: **~98.4%** (320 müştəridən 315-i; ən azı 1 sifariş verənlərin 98
 
 Tapşırığa təxminən **2** saat sərf etdim.
 
-AI alətindən (Claude) məlumatı araşdırmaq, pipeline skriptlərini, SQL sorğularını və testləri yazmaq, nəticələri yoxlamaq və README faylı hazırlamaq üçün istifadə etdim. Bütün kodu özüm oxuyub başa düşərək qərarları yoxladım.
+AI alətindən (Claude) məlumatı araşdırmaq, pipeline skriptlərini, SQL sorğularını və testləri yazmaq, nəticələri yoxlamaq və README faylı hazırlamaq üçün istifadə etdim. Bütün kodu özüm oxuyub başa düşərək yekun qərarları verdim.
